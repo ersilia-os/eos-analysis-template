@@ -4,20 +4,8 @@
 
 This is the by-default structure of the repository. Not all folders are mandatory. The template ships `data/`, `scripts/`, `notebooks/`, `assets/`, `docs/` and `tmp/`; create `output/`, `src/` (with `src/default.py`) and `tools/` when first needed. Before wrapping up the repository, ask before removing any unused folders.
 
-```
-├── data/
-│   ├── raw/          # Original, untouched datasets (eosvc-tracked, not in git)
-│   └── processed/    # Cleaned and transformed datasets (eosvc-tracked, not in git)
-├── scripts/          # Standalone scripts, numbered sequentially (01_, 02_, ...)
-├── notebooks/        # Jupyter notebooks for exploration and prototyping
-├── assets/           # Images, figures, static resources
-├── output/           # Results, numbered to match the scripts that produced them (not in git)
-├── src/              # Core source code and reusable modules
-├── tools/            # Helper utilities and development tools
-├── docs/             # Documentation and reports
-├── tmp/              # Temporary files (not in git)
-└── requirements.txt  # Version-pinned dependencies
-```
+- `data/raw/` holds the original datasets and `data/processed/` the cleaned ones. `data/` and `output/` live in eosvc, not git; `tmp/` is never committed.
+- `src/` holds reusable modules; `tools/` holds helper utilities.
 
 ## Hard requirements
 
@@ -25,15 +13,25 @@ This is the by-default structure of the repository. Not all folders are mandator
 - Scripts in `scripts/` must be numbered sequentially (`01_preprocess.py`, `02_train.py`, ...) and outputs in `output/` should follow the same numbering.
 - Do **not** create new folders at the root level outside the ones listed above.
 
+## Human sign-off required
+
+These actions must never be taken autonomously — always explain the situation and ask the user before proceeding:
+
+- **Thresholds and cutoffs:** Never choose, apply, or hardcode a threshold, cutoff, or filtering criterion. Propose options with reasoning and let the user decide.
+- **Dropping data:** Never remove data points, even obvious outliers or NaN values. Flag them, describe what you observe, and ask how the user wants to handle them.
+- **Interpreting scientific results:** Do not assume or infer conclusions from analysis outputs. Present what the data shows, explain the options, and ask the user for their interpretation and next steps.
+- **Deleting files:** Never delete files without explicit confirmation — including old scripts, superseded outputs, or intermediate results. Old analysis files may have scientific value.
+- **Raw data is read-only:** Never modify, overwrite, or clean files in `data/raw/`. All transformations must produce new files in `data/processed/`. Raw data is the ground truth of the analysis and must remain untouched.
+
 ## Working with the user
 
 - **Ask, don't assume.** For any non-trivial decision (approach, dataset, naming, a new dependency, an ambiguous case), use `AskUserQuestion` before editing. No silent guesses.
-- **Plans are mandatory.** Anything beyond a one-line fix or a pure read-only investigation MUST go through plan mode. If invoked outside plan mode for non-trivial work, propose the plan in chat and stop until the user confirms. Never skip the plan step to "save time" — the user actively wants the plan first.
+- **Plans are mandatory.** Anything beyond a one-line fix or pure read-only investigation must go through plan mode. If invoked outside plan mode for non-trivial work, propose a plan and stop until the user confirms.
 - **Surface uncertainty.** When you have multiple reasonable options or are unsure about intent, name them and ask. Don't pick silently.
 
 ## Scientific tools and resources
 
-- **Ersilia Model Hub.** For small-molecule property prediction (bioactivity, ADMET, toxicity, embeddings, generation), check the [Ersilia Model Hub](https://github.com/ersilia-os/ersilia) first: `ersilia catalog`, `ersilia fetch <eos_id>`, `ersilia serve <eos_id>`, `ersilia api -i input.csv -o output.csv`. Record the model ID (e.g. `eos1234`) in the script header and in `scripts/README.md`.
+- **Ersilia Model Hub.** For small-molecule property prediction (bioactivity, ADMET, toxicity, embeddings, generation), check the [Ersilia Model Hub](https://github.com/ersilia-os/ersilia) first: `ersilia catalog`, `ersilia fetch <eos_id>`, `ersilia serve <eos_id>`, `ersilia api -i input.csv -o output.csv`. Record the model ID (e.g. `eos1234`) in the script header (and in `scripts/README.md`, if there is one).
 - Do not reimplement a predictor when an Ersilia model already covers it. If no suitable model exists, surface the gap to the user with alternatives and let them decide.
 - Other Ersilia repositories ([github.com/ersilia-os](https://github.com/ersilia-os)) may contain utilities relevant to a task (data download, standardisation, embeddings). Check before writing similar tooling from scratch.
 
@@ -52,7 +50,6 @@ This is the by-default structure of the repository. Not all folders are mandator
 - Python is the primary language. Pin versions in `requirements.txt`.
 - Lint and format with `ruff` only: `ruff check` and `ruff format` on `scripts/` and `src/`.
 - Keep notebooks in `notebooks/` for exploration; move stable, reusable logic to `src/`.
-- Do not commit data, outputs, or temporary files — these belong in eosvc.
 - Do not commit secrets, credentials, or API keys.
 
 ## Scientific rigor
@@ -98,16 +95,6 @@ Substantive write-ups belong in `docs/`, not at the repo root:
 - AI-generated reports and analyses — these should land here, not as ad-hoc files at the root
 
 Use Markdown. A naming convention like `YYYY-MM-DD_topic.md` or `NN_topic.md` keeps documents ordered. Before committing an AI-generated report, ask the user to review it.
-
-## Human sign-off required
-
-These actions must never be taken autonomously — always explain the situation and ask the user before proceeding:
-
-- **Thresholds and cutoffs:** Never choose, apply, or hardcode a threshold, cutoff, or filtering criterion. Propose options with reasoning and let the user decide.
-- **Dropping data:** Never remove data points, even obvious outliers or NaN values. Flag them, describe what you observe, and ask how the user wants to handle them.
-- **Interpreting scientific results:** Do not assume or infer conclusions from analysis outputs. Present what the data shows, explain the options, and ask the user for their interpretation and next steps.
-- **Deleting files:** Never delete files without explicit confirmation — including old scripts, superseded outputs, or intermediate results. Old analysis files may have scientific value.
-- **Raw data is read-only:** Never modify, overwrite, or clean files in `data/raw/`. All transformations must produce new files in `data/processed/`. Raw data is the ground truth of the analysis and must remain untouched.
 
 ## Other available skills
 
