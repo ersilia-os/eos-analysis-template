@@ -2,15 +2,15 @@
 
 ## Repository structure
 
-This is the by-default structure of the repository. Not all folders are mandatory. The template ships `data/`, `scripts/`, `notebooks/`, `assets/`, `docs/` and `tmp/`; create `output/`, `src/` (with `src/default.py`) and `tools/` when first needed. Before wrapping up the repository, ask before removing any unused folders.
+The template ships `data/`, `scripts/`, `notebooks/`, `assets/`, `docs/` and `tmp/`; create `output/`, `src/` (with `src/default.py`) and `tools/` when first needed. Before wrapping up the repository, ask before removing any unused folders.
 
 - `data/raw/` holds the original datasets and `data/processed/` the cleaned ones. `data/` and `output/` live in eosvc, not git; `tmp/` is never committed.
 - `src/` holds reusable modules; `tools/` holds helper utilities.
 
 ## Hard requirements
 
-- All Python plotting should strictly use the [stylia](https://github.com/ersilia-os/stylia) library. Invoke the `/stylia-plotting` skill for guidance on how to use it. If the skill is not installed, ask the user to install it, or guide them through installation. Ersilia skills are available at https://github.com/ersilia-os/ersilia-skills.
-- Scripts in `scripts/` must be numbered sequentially (`01_preprocess.py`, `02_train.py`, ...) and outputs in `output/` should follow the same numbering.
+- All Python plotting must use the [stylia](https://github.com/ersilia-os/stylia) library. Invoke the `/stylia-plotting` skill for guidance on how to use it. If the skill is not installed, ask the user to install it, or guide them through installation. Ersilia skills are available at https://github.com/ersilia-os/ersilia-skills.
+- Scripts in `scripts/` must be numbered sequentially (`01_preprocess.py`, `02_train.py`, ...) and outputs in `output/` must follow the same numbering.
 - Do **not** create new folders at the root level outside the ones listed above.
 
 ## Human sign-off required
@@ -25,7 +25,7 @@ These actions must never be taken autonomously — always explain the situation 
 
 ## Working with the user
 
-- **Ask, don't assume.** For any non-trivial decision (approach, dataset, naming, a new dependency, an ambiguous case), use `AskUserQuestion` before editing. No silent guesses.
+- **Ask, don't assume.** For any non-trivial decision (approach, dataset, naming, a new dependency, an ambiguous case), ask the user before editing.
 - **Plans are mandatory.** Anything beyond a one-line fix or pure read-only investigation must go through plan mode. If invoked outside plan mode for non-trivial work, propose a plan and stop until the user confirms.
 - **Surface uncertainty.** When you have multiple reasonable options or are unsure about intent, name them and ask. Don't pick silently.
 
@@ -98,4 +98,4 @@ Use Markdown. A naming convention like `YYYY-MM-DD_topic.md` or `NN_topic.md` ke
 
 ## Other available skills
 
-Ersilia maintains a set of skills in the [ersilia-skills](https://github.com/ersilia-os/ersilia-skills) repository. These are dynamically updated — check that repository for the current list of available skills and instructions on how to install them. If you find an interesting and useful skill, consider using it. When using a skill teaches you something it should know (an error, a missing case, a user correction), suggest a concrete improvement and offer to open a PR on ersilia-skills.
+Ersilia maintains a set of skills in the [ersilia-skills](https://github.com/ersilia-os/ersilia-skills) repository. Check it for a skill before building a workflow from scratch. When using a skill teaches you something it should know (an error, a missing case, a user correction), suggest a concrete improvement and offer to open a PR on ersilia-skills.
