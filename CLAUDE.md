@@ -9,7 +9,7 @@ The template ships `data/`, `scripts/`, `notebooks/`, `assets/`, `docs/` and `tm
 
 ## Hard requirements
 
-- All Python plotting must use the [stylia](https://github.com/ersilia-os/stylia) library. Invoke the `/stylia-plotting` skill for guidance on how to use it. If the skill is not installed, ask the user to install it, or guide them through installation. Ersilia skills are available at https://github.com/ersilia-os/ersilia-skills.
+- All Python plotting must use the [stylia](https://github.com/ersilia-os/stylia) library. Invoke the `/stylia-plotting` skill for guidance on how to use it. If the skill is not installed, ask the user to install it from ersilia-skills.
 - Scripts in `scripts/` must be numbered sequentially (`01_preprocess.py`, `02_train.py`, ...) and outputs in `output/` must follow the same numbering.
 - Do **not** create new folders at the root level outside the ones listed above.
 
@@ -98,4 +98,4 @@ Use Markdown. A naming convention like `YYYY-MM-DD_topic.md` or `NN_topic.md` ke
 
 ## Other available skills
 
-Ersilia maintains a set of skills in the [ersilia-skills](https://github.com/ersilia-os/ersilia-skills) repository. Check it for a skill before building a workflow from scratch. When using a skill teaches you something it should know (an error, a missing case, a user correction), suggest a concrete improvement and offer to open a PR on ersilia-skills.
+Check [ersilia-skills](https://github.com/ersilia-os/ersilia-skills) for a skill before building a workflow from scratch; when a skill gets something wrong, suggest an improvement and offer a PR there.
