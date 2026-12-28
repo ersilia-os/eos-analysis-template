@@ -23,35 +23,9 @@ Describe what was done in step 1.
 
 Describe what was done in step 2.
 
-## Repository structure
+## Code and data
 
-This repository is organized as follows:
-
-- **data/**
-  - **raw/** → Original, untouched datasets  
-  - **processed/** → Cleaned and transformed datasets  
-
-- **scripts/** → Standalone scripts for preprocessing or automation. Numbered in sequential order for running.
-
-- **notebooks/** → Jupyter notebooks for exploration and prototyping.
-
-- **assets/** → Images, figures, and other static resources  
-
-- **output/** → Results of the scripts, numbered by file or folder according to the scripts numbering  
-
-- **src/** → Core source code and reusable modules  
-
-- **tools/** → Helper utilities and development tools  
-
-- **docs/** → Project documentation and reports.
-
-- **tmp/** → Temporary files or intermediate outputs  
-
-The project is tracked in [GitHub](https://github.com/ersilia-os/) (code) and [EOSVC](https://github.com/ersilia-os/eosvc) (data):
-
-* Tracked by Git and linked to a GitHub repository: `scripts/`, `notebooks/`, `src/`, `tools/`, `docs/` and `assets/`.
-* Tracked by `eosvc` and linked to a public or private S3 bucket: only `data/` and `output/`. The `access.json` file records whether they are public or private.
-* Git LFS is not used. Files too large for Git (GitHub rejects files of 100 MiB or more) go in `data/` or `output/`, tracked by `eosvc`; keep files in `assets/` small.
+Code is tracked in [GitHub](https://github.com/ersilia-os/). The `data/` and `output/` folders are stored in S3 with [eosvc](https://github.com/ersilia-os/eosvc); `access.json` records whether they are public or private.
 
 ## About the Ersilia Open Source Initiative
 
