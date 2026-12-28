@@ -31,7 +31,7 @@ These actions must never be taken autonomously — always explain the situation 
 
 ## Scientific tools and resources
 
-- **Ersilia Model Hub.** For small-molecule property prediction (bioactivity, ADMET, toxicity, embeddings, generation), check the [Ersilia Model Hub](https://github.com/ersilia-os/ersilia) first: `ersilia catalog`, `ersilia fetch <eos_id>`, `ersilia serve <eos_id>`, `ersilia api -i input.csv -o output.csv`. Record the model ID (e.g. `eos1234`) in the script header (and in `scripts/README.md`, if there is one).
+- **Ersilia Model Hub.** For small-molecule property prediction (bioactivity, ADMET, toxicity, embeddings, generation), check the [Ersilia Model Hub](https://github.com/ersilia-os/ersilia) first: `ersilia catalog`, `ersilia fetch <eos_id>`, `ersilia serve <eos_id>`, `ersilia run -i input.csv -o output.csv`. Record the model ID (e.g. `eos1234`) in the script header (and in `scripts/README.md`, if there is one).
 - Do not reimplement a predictor when an Ersilia model already covers it. If no suitable model exists, surface the gap to the user with alternatives and let them decide.
 - Other Ersilia repositories ([github.com/ersilia-os](https://github.com/ersilia-os)) may contain utilities relevant to a task (data download, standardisation, embeddings). Check before writing similar tooling from scratch.
 
@@ -79,7 +79,7 @@ sys.path.append(os.path.join(root, "..", "src"))
 
 Keep it high-level and easy to scan. It should cover: what the project is, how to get started, the main commands to run the analysis, and what the key outputs are. Do not replicate the folder structure or document individual scripts.
 
-Be ruthless about brevity. Avoid: copying the folder tree (link to the structure section in `CLAUDE.md` instead), badge collections beyond the status badge, generic "Installation / Contributing / License" boilerplate, AI-style restatements of what each function does. Aim for ~50 lines for the root README — if it grows beyond that, move the long-form content into `docs/`.
+Be ruthless about brevity. Avoid: copying the folder tree, badge collections beyond the status badge, generic "Installation / Contributing / License" boilerplate, AI-style restatements of what each function does. Aim for ~50 lines for the root README — if it grows beyond that, move the long-form content into `docs/`.
 
 ### scripts/README.md
 
